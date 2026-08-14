@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Октан — автосервис в Кишинёве</title>
+<meta name="description" content="Диагностика, ТО и ремонт любых марок. Фиксированная смета до начала работ, гарантия 12 месяцев, запись онлайн.">
+<meta name="theme-color" content="#ffffff">
+
+<!-- og:url и og:image должны быть абсолютными — относительный путь соцсети
+     не резолвят. При переезде на свой домен поменяйте оба адреса. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://decev337.github.io/Octan-Website/">
+<meta property="og:title" content="Октан — автосервис в Кишинёве">
+<meta property="og:description" content="Диагностика, ТО и ремонт любых марок. Фиксированная смета до начала работ, гарантия 12 месяцев, запись онлайн.">
+<meta property="og:image" content="https://decev337.github.io/Octan-Website/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_MD">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+
+<!-- Ставим класс до отрисовки: без JS блоки .reveal не прячутся -->
+<script>document.documentElement.classList.add('js');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "name": "Октан",
+  "description": "Автосервис в Кишинёве: диагностика, техобслуживание и ремонт легковых автомобилей всех марок.",
+  "areaServed": "MD",
+  "telephone": "+373 22 000-000",
+  "email": "service@octan.example",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "str. Uzinelor 15",
+    "addressLocality": "Chișinău",
+    "addressCountry": "MD"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "19:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "09:00",
+      "closes": "15:00"
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<!-- ====================================================== НАВИГАЦИЯ ====== -->
+<header class="nav" data-nav>
+  <div class="nav__inner">
+    <a class="nav__brand" href="#top">
+      <img src="assets/img/logo.svg" alt="" width="26" height="26">
+      <span>Октан</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Основная навигация">
+      <a class="nav__link" href="#services" data-nav-link data-i18n="nav.services">Услуги</a>
+      <a class="nav__link" href="#catalog" data-nav-link data-i18n="nav.catalog">Каталог работ</a>
+      <a class="nav__link" href="#process" data-nav-link data-i18n="nav.process">Как работаем</a>
+      <a class="nav__link" href="#pricing" data-nav-link data-i18n="nav.pricing">Цены</a>
+      <a class="nav__link" href="#team" data-nav-link data-i18n="nav.team">Мастера</a>
+      <a class="nav__link" href="#faq" data-nav-link data-i18n="nav.faq">Вопросы</a>
+    </nav>
+
+    <div class="nav__side">
+      <a class="nav__phone" href="tel:+37322000000">+373 22 000-000</a>
+
+      <div class="lang" role="group" data-i18n-attr="aria-label:nav.lang" aria-label="Язык интерфейса">
+        <button class="lang__btn" type="button" data-lang-btn="ru" aria-pressed="true">RU</button>
+        <button class="lang__btn" type="button" data-lang-btn="ro" aria-pressed="false">RO</button>
+      </div>
+
+      <a class="btn btn--primary btn--sm nav__cta" href="#contact" data-i18n="nav.cta">Записаться</a>
+
+      <button class="nav__burger" type="button" data-burger aria-expanded="false"
+              aria-controls="mobile-menu" data-i18n-attr="aria-label:nav.menu" aria-label="Меню">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="nav__mobile" id="mobile-menu" data-mobile-menu>
+  <a href="#services" data-i18n="nav.services">Услуги</a>
+  <a href="#catalog" data-i18n="nav.catalog">Каталог работ</a>
+  <a href="#process" data-i18n="nav.process">Как работаем</a>
+  <a href="#pricing" data-i18n="nav.pricing">Цены</a>
+  <a href="#team" data-i18n="nav.team">Мастера</a>
+  <a href="#faq" data-i18n="nav.faq">Вопросы</a>
+  <a href="#contact" data-i18n="nav.contacts">Контакты</a>
+  <a class="nav__mobile-phone" href="tel:+37322000000">+373 22 000-000</a>
+</div>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- =========================================================== HERO ====== -->
+<section class="section hero">
+  <div class="tint hero__tint-a"></div>
+  <div class="tint tint--steel hero__tint-b"></div>
+
+  <div class="shell">
+    <div class="hero__content">
+      <p class="hero__badge">
+        <b data-i18n="hero.badgeTag">Запись</b>
+        <span data-i18n="hero.badge">Свободные места на этой неделе — сегодня и завтра</span>
+      </p>
+
+      <h1 class="display">
+        <span data-i18n="hero.title1">Автосервис,</span><br>
+        <span data-i18n="hero.title2">которому не страшно</span><br>
+        <span class="accent" data-i18n="hero.title3">отдать ключи</span>
+      </h1>
+
+      <p class="lead" data-i18n="hero.lead">Диагностика, техобслуживание и ремонт легковых автомобилей всех марок. Смету согласовываем до начала работ, на работы и запчасти даём гарантию 12 месяцев.</p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#contact" data-i18n="hero.ctaPrimary">Записаться на сервис</a>
+        <a class="btn btn--ghost" href="#catalog" data-i18n="hero.ctaSecondary">Каталог работ и цен</a>
+      </div>
+
+      <div class="hero__trust">
+        <p class="mono" data-i18n="hero.trustLabel">Работаем на оборудовании и расходниках</p>
+        <ul class="hero__trust-list">
+          <li class="hero__trust-item">Bosch</li>
+          <li class="hero__trust-item">Launch</li>
+          <li class="hero__trust-item">Liqui Moly</li>
+          <li class="hero__trust-item">Castrol</li>
+          <li class="hero__trust-item">Febi Bilstein</li>
+          <li class="hero__trust-item">Hunter</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================== ЧИСЛА ====== -->
+<section class="section" style="padding-block: 0 var(--section-y);">
+  <div class="shell">
+    <ul class="stats">
+      <li class="stat card reveal" data-reveal-index="0">
+        <span class="stat__num" data-i18n="stats.s1num">14 лет</span>
+        <span class="stat__label" data-i18n="stats.s1label">сервис работает в Кишинёве на одном месте</span>
+      </li>
+      <li class="stat card reveal" data-reveal-index="1">
+        <span class="stat__num" data-i18n="stats.s2num">18 000+</span>
+        <span class="stat__label" data-i18n="stats.s2label">автомобилей прошло через наши подъёмники</span>
+      </li>
+      <li class="stat card reveal" data-reveal-index="2">
+        <span class="stat__num" data-i18n="stats.s3num">12 месяцев</span>
+        <span class="stat__label" data-i18n="stats.s3label">гарантия на выполненные работы и запчасти</span>
+      </li>
+      <li class="stat card reveal" data-reveal-index="3">
+        <span class="stat__num" data-i18n="stats.s4num">40 минут</span>
+        <span class="stat__label" data-i18n="stats.s4label">экспресс-диагностика без предварительной записи</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========================================================== О НАС ====== -->
+<section class="section section--soft" id="about">
+  <div class="tint about__tint"></div>
+
+  <div class="shell">
+    <div class="about__grid">
+      <div class="reveal">
+        <p class="chip-label" data-i18n="about.label">О сервисе</p>
+
+        <p class="about__statement" style="margin-top: 24px;">
+          <span data-i18n="about.statement1">«Октан» — это ремонт, в котором вы</span>
+          <span class="accent" data-i18n="about.statementAccent">понимаете</span><span data-i18n="about.statement2">, за что заплатили.</span>
+        </p>
+      </div>
+
+      <div class="about__aside reveal" data-reveal-index="1">
+        <p class="lead" data-i18n="about.lead">Мы не берёмся за работу, пока не назовём точную цену. Каждую снятую деталь показываем, каждое отклонение от сметы согласовываем звонком. Если по нашей вине что-то пошло не так — переделываем за свой счёт.</p>
+        <p class="text-muted" data-i18n="about.p1">Пять постов, два подъёмника, собственный стенд развала-схождения и участок диагностики электроники.</p>
+        <p class="text-muted" data-i18n="about.p2">Обслуживаем европейские, японские и корейские марки. Работаем как с оригинальными запчастями, так и с проверенными аналогами — выбор всегда за вами.</p>
+
+        <figure class="founder">
+          <img class="founder__avatar" src="assets/img/avatar-1.svg" alt="" width="54" height="54">
+          <figcaption>
+            <span class="founder__name" data-i18n="about.founderName">Андрей Морару</span>
+            <span class="founder__role" style="display:block;" data-i18n="about.founderRole">Основатель «Октан», мастер-приёмщик</span>
+          </figcaption>
+        </figure>
+
+        <blockquote class="text-muted" style="font-size:1.02rem;">
+          <span class="founder__mark" aria-hidden="true" style="display:block;">“</span>
+          <span data-i18n="about.founderQuote">Машина уезжает только тогда, когда я сам готов на ней ехать.</span>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================= УСЛУГИ ====== -->
+<section class="section" id="services">
+  <div class="shell">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="chip-label" data-i18n="services.label">Услуги</p>
+        <h2 class="h2" data-i18n="services.title">Что мы делаем</h2>
+        <p class="lead" data-i18n="services.lead">Полный цикл обслуживания легкового автомобиля — от планового ТО до сложного ремонта двигателя.</p>
+      </div>
+    </div>
+
+    <div class="services__grid">
+      <article class="card card--hover service reveal" data-reveal-index="0">
+        <span class="service__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="14" rx="2"/><path d="M5 11h3l2-3 2 6 2-3h3"/><path d="M8 21h8"/>
+          </svg>
+        </span>
+        <p class="service__num">01</p>
+        <h3 class="h3 service__title" data-i18n="services.s1title">Компьютерная диагностика</h3>
+        <p class="service__desc" data-i18n="services.s1desc">Считываем ошибки, проверяем живые параметры двигателя и находим причину, а не симптом.</p>
+        <ul class="service__details">
+          <li data-i18n="services.s1d1">Сканирование всех блоков</li>
+          <li data-i18n="services.s1d2">Проверка датчиков в динамике</li>
+          <li data-i18n="services.s1d3">Письменное заключение</li>
+        </ul>
+      </article>
+
+      <article class="card card--hover service reveal" data-reveal-index="1">
+        <span class="service__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3s5.5 5.6 5.5 9.3A5.5 5.5 0 0 1 12 18a5.5 5.5 0 0 1-5.5-5.7C6.5 8.6 12 3 12 3z"/><path d="M12 21v-3"/>
+          </svg>
+        </span>
+        <p class="service__num">02</p>
+        <h3 class="h3 service__title" data-i18n="services.s2title">Техобслуживание</h3>
+        <p class="service__desc" data-i18n="services.s2desc">Плановое ТО по регламенту производителя с отметкой в сервисной книжке.</p>
+        <ul class="service__details">
+          <li data-i18n="services.s2d1">Масло, фильтры, свечи</li>
+          <li data-i18n="services.s2d2">Проверка по 42 пунктам</li>
+          <li data-i18n="services.s2d3">Напоминание о следующем ТО</li>
+        </ul>
+      </article>
+
+      <article class="card card--hover service reveal" data-reveal-index="2">
+        <span class="service__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3.2"/>
+            <path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/>
+          </svg>
+        </span>
+        <p class="service__num">03</p>
+        <h3 class="h3 service__title" data-i18n="services.s3title">Ремонт двигателя и КПП</h3>
+        <p class="service__desc" data-i18n="services.s3desc">От замены ремня ГРМ до капитального ремонта с расточкой и заменой поршневой.</p>
+        <ul class="service__details">
+          <li data-i18n="services.s3d1">Ремни и цепи ГРМ</li>
+          <li data-i18n="services.s3d2">Головка блока, прокладки</li>
+          <li data-i18n="services.s3d3">Сцепление и масло в АКПП</li>
+        </ul>
+      </article>
+
+      <article class="card card--hover service reveal" data-reveal-index="0">
+        <span class="service__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+          </svg>
+        </span>
+        <p class="service__num">04</p>
+        <h3 class="h3 service__title" data-i18n="services.s4title">Тормоза и подвеска</h3>
+        <p class="service__desc" data-i18n="services.s4desc">Всё, что отвечает за управляемость и торможение, — с проверкой на стенде.</p>
+        <ul class="service__details">
+          <li data-i18n="services.s4d1">Колодки, диски, суппорты</li>
+          <li data-i18n="services.s4d2">Амортизаторы и рычаги</li>
+          <li data-i18n="services.s4d3">Развал-схождение 3D</li>
+        </ul>
+      </article>
+
+      <article class="card card--hover service reveal" data-reveal-index="1">
+        <span class="service__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/>
+          </svg>
+        </span>
+        <p class="service__num">05</p>
+        <h3 class="h3 service__title" data-i18n="services.s5title">Электрика и электроника</h3>
+        <p class="service__desc" data-i18n="services.s5desc">Ищем обрывы и утечки тока там, где другие разводят руками.</p>
+        <ul class="service__details">
+          <li data-i18n="services.s5d1">Стартер и генератор</li>
+          <li data-i18n="services.s5d2">Проводка и утечки тока</li>
+          <li data-i18n="services.s5d3">Сигнализация, камеры, мультимедиа</li>
+        </ul>
+      </article>
+
+      <article class="card card--hover service reveal" data-reveal-index="2">
+        <span class="service__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/>
+          </svg>
+        </span>
+        <p class="service__num">06</p>
+        <h3 class="h3 service__title" data-i18n="services.s6title">Кондиционер и отопитель</h3>
+        <p class="service__desc" data-i18n="services.s6desc">Заправка, поиск утечек и чистка системы, после которой в салоне перестаёт пахнуть.</p>
+        <ul class="service__details">
+          <li data-i18n="services.s6d1">Заправка фреоном R134a и R1234yf</li>
+          <li data-i18n="services.s6d2">Поиск утечек ультрафиолетом</li>
+          <li data-i18n="services.s6d3">Антибактериальная обработка</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== КАТАЛОГ ====== -->
+<section class="section section--grid" id="catalog">
+  <div class="shell">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="chip-label" data-i18n="catalog.label">Каталог</p>
+        <h2 class="h2" data-i18n="catalog.title">Работы и цены</h2>
+        <p class="lead" data-i18n="catalog.lead">Цены за работу без стоимости запчастей. Точную сумму называем после осмотра — и дальше она не меняется.</p>
+      </div>
+    </div>
+
+    <div class="catalog__controls">
+      <div class="filters" data-catalog-filters role="group"
+           data-i18n-attr="aria-label:catalog.label" aria-label="Категории каталога"></div>
+
+      <div class="search">
+        <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </svg>
+        <label class="visually-hidden" for="catalog-search" data-i18n="catalog.searchLabel">Поиск по каталогу</label>
+        <input class="search__input" id="catalog-search" type="search" data-catalog-search
+               data-i18n-attr="placeholder:catalog.searchPh" placeholder="Например: масло, колодки, ГРМ">
+      </div>
+    </div>
+
+    <div class="catalog__grid" data-catalog-grid></div>
+
+    <p class="catalog__empty" data-catalog-empty hidden></p>
+    <p class="catalog__count" data-catalog-count aria-live="polite"></p>
+
+    <noscript>
+      <p class="catalog__empty" style="margin-top:0;">
+        Каталог работ и цен загружается скриптом. Включите JavaScript или позвоните
+        нам по номеру +373 22 000-000 — назовём цену по телефону.
+      </p>
+    </noscript>
+
+    <p class="pricing__note" data-i18n="catalog.note">В каталоге основные позиции. Полный прайс — более 200 работ; если нужной услуги нет в списке, спросите у мастера.</p>
+  </div>
+</section>
+
+<!-- ======================================================== ПРОЦЕСС ====== -->
+<section class="section" id="process">
+  <div class="shell">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="chip-label" data-i18n="process.label">Как работаем</p>
+        <h2 class="h2" data-i18n="process.title">Четыре шага без сюрпризов</h2>
+        <p class="lead" data-i18n="process.lead">Схема одинаковая и для замены масла, и для переборки двигателя.</p>
+      </div>
+    </div>
+
+    <div class="step__grid">
+      <article class="card step reveal" data-reveal-index="0">
+        <span class="step__num">01</span>
+        <h3 class="h3" data-i18n="process.p1title">Запись и приёмка</h3>
+        <p class="step__desc" data-i18n="process.p1desc">Выбираете удобное время, приезжаете. Мастер-приёмщик осматривает машину вместе с вами и фиксирует состояние в акте.</p>
+        <p class="step__meta" data-i18n="process.p1meta">В день обращения</p>
+      </article>
+
+      <article class="card step reveal" data-reveal-index="1">
+        <span class="step__num">02</span>
+        <h3 class="h3" data-i18n="process.p2title">Диагностика и смета</h3>
+        <p class="step__desc" data-i18n="process.p2desc">Находим причину, расписываем работы и запчасти построчно. Вы видите цену до того, как мы возьмём в руки инструмент.</p>
+        <p class="step__meta" data-i18n="process.p2meta">40 минут — 2 часа</p>
+      </article>
+
+      <article class="card step reveal" data-reveal-index="2">
+        <span class="step__num">03</span>
+        <h3 class="h3" data-i18n="process.p3title">Ремонт</h3>
+        <p class="step__desc" data-i18n="process.p3desc">Работаем по согласованной смете. Если всплывает что-то ещё — звоним и ждём вашего «да», а не ставим перед фактом.</p>
+        <p class="step__meta" data-i18n="process.p3meta">Срок известен заранее</p>
+      </article>
+
+      <article class="card step reveal" data-reveal-index="3">
+        <span class="step__num">04</span>
+        <h3 class="h3" data-i18n="process.p4title">Выдача и гарантия</h3>
+        <p class="step__desc" data-i18n="process.p4desc">Показываем снятые детали, отдаём заказ-наряд и гарантийный талон. Через две недели звоним и спрашиваем, всё ли в порядке.</p>
+        <p class="step__meta" data-i18n="process.p4meta">Гарантия 12 месяцев</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================== ЦЕНЫ ======= -->
+<section class="section section--soft" id="pricing">
+  <div class="tint pricing__tint"></div>
+
+  <div class="shell">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="chip-label" data-i18n="pricing.label">Пакеты ТО</p>
+        <h2 class="h2" data-i18n="pricing.title">Стоимость обслуживания</h2>
+        <p class="lead" data-i18n="pricing.lead">Фиксированные пакеты планового ТО. Цена указана за работу и базовые расходники, тип кузова переключается ниже.</p>
+      </div>
+
+      <div class="toggle" role="group" aria-label="Тип кузова">
+        <button class="toggle__btn" type="button" data-body="car" aria-pressed="true" data-i18n="pricing.car">Легковые</button>
+        <button class="toggle__btn" type="button" data-body="suv" aria-pressed="false" data-i18n="pricing.suv">Кроссоверы и внедорожники</button>
+      </div>
+    </div>
+
+    <div class="pricing__grid">
+      <article class="card plan reveal" data-reveal-index="0">
+        <div>
+          <p class="plan__name" data-i18n="pricing.plan1name">Базовое ТО</p>
+          <p class="plan__for" data-i18n="pricing.plan1for">Городская езда, пробег до 15 000 км в год</p>
+        </div>
+
+        <p class="plan__price">
+          <b data-plan="0">890 MDL</b>
+          <span class="plan__period" data-i18n="pricing.period">/ разовое ТО</span>
+        </p>
+
+        <ul class="ticks">
+          <li data-i18n="pricing.plan1f1">Замена масла и масляного фильтра</li>
+          <li data-i18n="pricing.plan1f2">Замена воздушного фильтра</li>
+          <li data-i18n="pricing.plan1f3">Проверка уровней всех жидкостей</li>
+          <li data-i18n="pricing.plan1f4">Диагностика по 42 пунктам</li>
+          <li data-i18n="pricing.plan1f5">Отметка в сервисной книжке</li>
+        </ul>
+
+        <a class="btn btn--ghost btn--block" href="#contact" data-i18n="pricing.cta">Записаться</a>
+      </article>
+
+      <article class="card card--featured plan reveal" data-reveal-index="1">
+        <span class="plan__badge" data-i18n="pricing.badge">Чаще всего</span>
+
+        <div>
+          <p class="plan__name" data-i18n="pricing.plan2name">Полное ТО</p>
+          <p class="plan__for" data-i18n="pricing.plan2for">Основной регламент раз в 10–15 тысяч км</p>
+        </div>
+
+        <p class="plan__price">
+          <b data-plan="1">1 690 MDL</b>
+          <span class="plan__period" data-i18n="pricing.period">/ разовое ТО</span>
+        </p>
+
+        <ul class="ticks">
+          <li data-i18n="pricing.plan2f1">Всё из «Базового ТО»</li>
+          <li data-i18n="pricing.plan2f2">Салонный фильтр и свечи зажигания</li>
+          <li data-i18n="pricing.plan2f3">Проверка и чистка тормозных механизмов</li>
+          <li data-i18n="pricing.plan2f4">Компьютерная диагностика всех блоков</li>
+          <li data-i18n="pricing.plan2f5">Протяжка ходовой части</li>
+        </ul>
+
+        <a class="btn btn--primary btn--block" href="#contact" data-i18n="pricing.cta">Записаться</a>
+      </article>
+
+      <article class="card plan reveal" data-reveal-index="2">
+        <div>
+          <p class="plan__name" data-i18n="pricing.plan3name">ТО + подготовка к сезону</p>
+          <p class="plan__for" data-i18n="pricing.plan3for">Перед зимой или перед дальней дорогой</p>
+        </div>
+
+        <p class="plan__price">
+          <b data-plan="2">2 690 MDL</b>
+          <span class="plan__period" data-i18n="pricing.period">/ разовое ТО</span>
+        </p>
+
+        <ul class="ticks">
+          <li data-i18n="pricing.plan3f1">Всё из «Полного ТО»</li>
+          <li data-i18n="pricing.plan3f2">Замена антифриза и тормозной жидкости</li>
+          <li data-i18n="pricing.plan3f3">Проверка аккумулятора и генератора под нагрузкой</li>
+          <li data-i18n="pricing.plan3f4">Обслуживание кондиционера или отопителя</li>
+          <li data-i18n="pricing.plan3f5">Шиномонтаж комплекта колёс</li>
+        </ul>
+
+        <a class="btn btn--ghost btn--block" href="#contact" data-i18n="pricing.cta">Записаться</a>
+      </article>
+    </div>
+
+    <p class="pricing__note" data-i18n="pricing.note">Запчасти оплачиваются отдельно — мы предложим оригинал и аналог с ценой на каждый и не будем настаивать. Сложный ремонт считаем индивидуально после диагностики.</p>
+  </div>
+</section>
+
+<!-- ======================================================== КОМАНДА ====== -->
+<section class="section" id="team">
+  <div class="shell">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="chip-label" data-i18n="team.label">Мастера</p>
+        <h2 class="h2" data-i18n="team.title">Кто работает с вашей машиной</h2>
+        <p class="lead" data-i18n="team.lead">Небольшая постоянная команда — вы каждый раз попадаете к тому же мастеру, который знает вашу историю.</p>
+      </div>
+    </div>
+
+    <div class="team__grid">
+      <article class="card card--hover mate reveal" data-reveal-index="0">
+        <div class="mate__top">
+          <img class="mate__avatar" src="assets/img/avatar-1.svg" alt="" width="56" height="56">
+          <div>
+            <p class="mate__name" data-i18n="team.m1name">Андрей Морару</p>
+            <p class="mate__role" data-i18n="team.m1role">Основатель, мастер-приёмщик</p>
+          </div>
+        </div>
+        <p class="mate__quote" data-i18n="team.m1quote">Объясняю простыми словами, что сломалось и что будет, если это не чинить.</p>
+        <div class="mate__facts">
+          <p class="mate__fact"><span data-i18n="team.expKey">Опыт</span><span data-i18n="team.m1exp">18 лет</span></p>
+          <p class="mate__fact"><span data-i18n="team.specKey">Специализация</span><span data-i18n="team.m1spec">Приёмка, сметы</span></p>
+        </div>
+      </article>
+
+      <article class="card card--hover mate reveal" data-reveal-index="1">
+        <div class="mate__top">
+          <img class="mate__avatar" src="assets/img/avatar-2.svg" alt="" width="56" height="56">
+          <div>
+            <p class="mate__name" data-i18n="team.m2name">Сергей Кожокару</p>
+            <p class="mate__role" data-i18n="team.m2role">Диагност-электронщик</p>
+          </div>
+        </div>
+        <p class="mate__quote" data-i18n="team.m2quote">Половина «неисправных датчиков» на самом деле — окислившийся контакт.</p>
+        <div class="mate__facts">
+          <p class="mate__fact"><span data-i18n="team.expKey">Опыт</span><span data-i18n="team.m2exp">12 лет</span></p>
+          <p class="mate__fact"><span data-i18n="team.specKey">Специализация</span><span data-i18n="team.m2spec">Электроника, проводка</span></p>
+        </div>
+      </article>
+
+      <article class="card card--hover mate reveal" data-reveal-index="2">
+        <div class="mate__top">
+          <img class="mate__avatar" src="assets/img/avatar-3.svg" alt="" width="56" height="56">
+          <div>
+            <p class="mate__name" data-i18n="team.m3name">Виктор Русу</p>
+            <p class="mate__role" data-i18n="team.m3role">Моторист</p>
+          </div>
+        </div>
+        <p class="mate__quote" data-i18n="team.m3quote">Двигатель всегда предупреждает заранее. Вопрос в том, слушают ли его.</p>
+        <div class="mate__facts">
+          <p class="mate__fact"><span data-i18n="team.expKey">Опыт</span><span data-i18n="team.m3exp">15 лет</span></p>
+          <p class="mate__fact"><span data-i18n="team.specKey">Специализация</span><span data-i18n="team.m3spec">Двигатель, ГРМ, КПП</span></p>
+        </div>
+      </article>
+
+      <article class="card card--hover mate reveal" data-reveal-index="3">
+        <div class="mate__top">
+          <img class="mate__avatar" src="assets/img/avatar-4.svg" alt="" width="56" height="56">
+          <div>
+            <p class="mate__name" data-i18n="team.m4name">Дмитрий Балан</p>
+            <p class="mate__role" data-i18n="team.m4role">Специалист по ходовой части</p>
+          </div>
+        </div>
+        <p class="mate__quote" data-i18n="team.m4quote">Стук в подвеске — это не «характер машины», это диагноз.</p>
+        <div class="mate__facts">
+          <p class="mate__fact"><span data-i18n="team.expKey">Опыт</span><span data-i18n="team.m4exp">9 лет</span></p>
+          <p class="mate__fact"><span data-i18n="team.specKey">Специализация</span><span data-i18n="team.m4spec">Подвеска, тормоза, развал</span></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================= ОТЗЫВЫ ====== -->
+<section class="section section--soft" id="reviews">
+  <div class="shell">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="chip-label" data-i18n="reviews.label">Отзывы</p>
+        <h2 class="h2" data-i18n="reviews.title">Что говорят клиенты</h2>
+      </div>
+    </div>
+
+    <div class="reviews__grid">
+      <figure class="card review reveal" data-reveal-index="0">
+        <p class="review__stars" aria-label="5 из 5">★★★★★</p>
+        <blockquote class="review__text" data-i18n="reviews.r1text">Три сервиса меняли датчики по кругу, машина всё равно глохла. Здесь за полтора часа нашли перетёртую проводку под порогом. Счёт вышел меньше, чем одна из прошлых «диагностик».</blockquote>
+        <figcaption class="review__foot">
+          <span class="review__name" data-i18n="reviews.r1name">Игорь</span>
+          <span class="review__co" data-i18n="reviews.r1co">Škoda Octavia, 2016</span>
+        </figcaption>
+      </figure>
+
+      <figure class="card review reveal" data-reveal-index="1">
+        <p class="review__stars" aria-label="5 из 5">★★★★★</p>
+        <blockquote class="review__text" data-i18n="reviews.r2text">Меняли ремень ГРМ и помпу. Позвонили в процессе, показали фото изношенного ролика, спросили — менять или нет. Ни одной строчки в счёте, о которой я не знал заранее.</blockquote>
+        <figcaption class="review__foot">
+          <span class="review__name" data-i18n="reviews.r2name">Наталья</span>
+          <span class="review__co" data-i18n="reviews.r2co">Renault Duster, 2019</span>
+        </figcaption>
+      </figure>
+
+      <figure class="card review reveal" data-reveal-index="2">
+        <p class="review__stars" aria-label="5 из 5">★★★★★</p>
+        <blockquote class="review__text" data-i18n="reviews.r3text">Обслуживаю у них два рабочих микроавтобуса третий год. Записывают в удобное время, делают в срок, ни одного повторного визита по одной и той же поломке.</blockquote>
+        <figcaption class="review__foot">
+          <span class="review__name" data-i18n="reviews.r3name">Виталий</span>
+          <span class="review__co" data-i18n="reviews.r3co">Служба доставки, парк из 4 машин</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FAQ ====== -->
+<section class="section" id="faq">
+  <div class="shell">
+    <div class="faq__grid">
+      <div class="section-head__text">
+        <p class="chip-label" data-i18n="faq.label">Вопросы</p>
+        <h2 class="h2" data-i18n="faq.title">Что обычно спрашивают</h2>
+        <p class="lead" data-i18n="faq.lead">Если вашего вопроса здесь нет — напишите или позвоните, ответим без записи и без обязательств.</p>
+      </div>
+
+      <div class="faq__list">
+        <details class="disclosure">
+          <summary><span data-i18n="faq.q1">Можно приехать со своими запчастями?</span><span class="disclosure__icon" aria-hidden="true"></span></summary>
+          <p class="disclosure__body" data-i18n="faq.a1">Да. В этом случае гарантия распространяется на нашу работу, но не на саму деталь — это единственное отличие. Перед установкой мастер осмотрит запчасть и скажет, если с ней что-то не так.</p>
+        </details>
+
+        <details class="disclosure">
+          <summary><span data-i18n="faq.q2">Какая гарантия на ремонт?</span><span class="disclosure__icon" aria-hidden="true"></span></summary>
+          <p class="disclosure__body" data-i18n="faq.a2">12 месяцев без ограничения пробега на работу и на запчасти, купленные у нас. Гарантийный талон выдаём вместе с заказ-нарядом. Если проблема повторилась — приезжайте, разбираемся за свой счёт.</p>
+        </details>
+
+        <details class="disclosure">
+          <summary><span data-i18n="faq.q3">Слетит ли гарантия дилера, если обслуживаться у вас?</span><span class="disclosure__icon" aria-hidden="true"></span></summary>
+          <p class="disclosure__body" data-i18n="faq.a3">Нет, если ТО проводится по регламенту производителя и с подходящими расходниками. Мы ставим отметку в сервисной книжке и сохраняем все документы — этого достаточно для сохранения гарантии.</p>
+        </details>
+
+        <details class="disclosure">
+          <summary><span data-i18n="faq.q4">Сколько ждать записи?</span><span class="disclosure__icon" aria-hidden="true"></span></summary>
+          <p class="disclosure__body" data-i18n="faq.a4">На плановое ТО — обычно один-два дня. Экспресс-диагностику делаем в день обращения, если приедете до 16:00. Аварийные случаи стараемся принимать сразу.</p>
+        </details>
+
+        <details class="disclosure">
+          <summary><span data-i18n="faq.q5">Можно узнать цену заранее, по телефону?</span><span class="disclosure__icon" aria-hidden="true"></span></summary>
+          <p class="disclosure__body" data-i18n="faq.a5">По типовым работам — да, вилка цен в каталоге на этой странице. По сложным неисправностям честнее сказать после диагностики: называть цифру наугад, а потом её менять, мы не будем.</p>
+        </details>
+
+        <details class="disclosure">
+          <summary><span data-i18n="faq.q6">Есть эвакуатор и подменный автомобиль?</span><span class="disclosure__icon" aria-hidden="true"></span></summary>
+          <p class="disclosure__body" data-i18n="faq.a6">Эвакуатор вызываем по вашей просьбе, по Кишинёву — от 400 MDL. Подменных машин у нас нет, но при ремонте дольше двух дней помогаем с арендой у партнёров по сниженной цене.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= КОНТАКТЫ ====== -->
+<section class="section section--soft" id="contact">
+  <div class="tint contact__tint"></div>
+
+  <div class="shell">
+    <div class="contact__grid">
+      <div class="contact__aside">
+        <div class="section-head__text">
+          <p class="chip-label" data-i18n="contact.label">Запись</p>
+          <h2 class="h2" data-i18n="contact.title">Записаться на сервис</h2>
+          <p class="lead" data-i18n="contact.lead">Заполните форму — перезвоним в течение рабочего часа, подберём время и заранее скажем, сколько это будет стоить.</p>
+        </div>
+
+        <ul class="contact__list">
+          <li class="contact__item">
+            <span data-i18n="contact.phoneKey">Телефон</span>
+            <b><a href="tel:+37322000000" data-i18n="contact.phoneVal">+373 22 000-000</a></b>
+          </li>
+          <li class="contact__item">
+            <span data-i18n="contact.emailKey">Почта</span>
+            <b><a href="mailto:service@octan.example" data-i18n="contact.emailVal">service@octan.example</a></b>
+          </li>
+          <li class="contact__item">
+            <span data-i18n="contact.addrKey">Адрес</span>
+            <b data-i18n="contact.addrVal">str. Uzinelor 15, Кишинёв</b>
+          </li>
+          <li class="contact__item">
+            <span data-i18n="contact.hoursKey">Часы работы</span>
+            <b data-i18n="contact.hoursVal">Пн–Пт 8:00–19:00, Сб 9:00–15:00</b>
+          </li>
+        </ul>
+
+        <div class="contact__map">
+          <img src="assets/img/map.svg" width="640" height="280" loading="lazy"
+               data-i18n-attr="alt:contact.mapAlt"
+               alt="Схема проезда к сервису на улице Uzinelor 15">
+        </div>
+      </div>
+
+      <form class="card form" data-form novalidate>
+        <div class="form__grid">
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="f-name" data-i18n="contact.fName">Имя</label>
+              <input class="field__control" id="f-name" name="name" type="text" autocomplete="name"
+                     data-i18n-attr="placeholder:contact.fNamePh" placeholder="Как к вам обращаться">
+              <p class="field__error"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="f-phone" data-i18n="contact.fPhone">Телефон</label>
+              <input class="field__control" id="f-phone" name="phone" type="tel" autocomplete="tel"
+                     data-i18n-attr="placeholder:contact.fPhonePh" placeholder="+373 __ ___ ___">
+              <p class="field__error"></p>
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="f-email" data-i18n="contact.fEmail">Почта</label>
+              <input class="field__control" id="f-email" name="email" type="email" autocomplete="email"
+                     data-i18n-attr="placeholder:contact.fEmailPh" placeholder="you@example.com">
+              <p class="field__error"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="f-car" data-i18n="contact.fCar">Марка и модель, год</label>
+              <input class="field__control" id="f-car" name="car" type="text"
+                     data-i18n-attr="placeholder:contact.fCarPh" placeholder="Например: Toyota Corolla, 2015">
+              <p class="field__error"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="f-service" data-i18n="contact.fService">Что нужно сделать</label>
+            <select class="field__control" id="f-service" name="service" data-service-select>
+              <option value="" disabled selected data-i18n="contact.fServicePh">Выберите направление</option>
+            </select>
+            <p class="field__error"></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="f-message" data-i18n="contact.fMsg">Опишите проблему</label>
+            <textarea class="field__control" id="f-message" name="message"
+                      data-i18n-attr="placeholder:contact.fMsgPh"
+                      placeholder="Что беспокоит, когда появилось, что уже делали"></textarea>
+            <p class="field__error"></p>
+          </div>
+
+          <!-- Honeypot: человек это поле не видит, боты — заполняют -->
+          <input class="visually-hidden" type="text" name="website" tabindex="-1"
+                 autocomplete="off" aria-hidden="true">
+
+          <div class="form__foot">
+            <label class="checkbox">
+              <input type="checkbox" name="consent">
+              <span>
+                <span data-i18n="contact.consent">Согласен на обработку персональных данных для обратной связи</span>
+                <span class="field__error"></span>
+              </span>
+            </label>
+
+            <p class="form__send-error" data-form-send-error hidden></p>
+
+            <button class="btn btn--primary btn--block" type="submit" data-i18n="contact.submit">Записаться на сервис</button>
+          </div>
+        </div>
+
+        <div class="form__success" data-form-success>
+          <span class="form__success-icon" aria-hidden="true">✓</span>
+          <p class="h3" data-i18n="contact.successTitle">Заявка принята</p>
+          <p class="text-muted" data-i18n="contact.successText">Перезвоним в течение рабочего часа и согласуем время. Если вопрос срочный — звоните на +373 22 000-000.</p>
+          <button class="btn btn--ghost btn--sm" type="button" data-form-again data-i18n="contact.again">Отправить ещё одну</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ========================================================== ПОДВАЛ ===== -->
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand">
+          <img src="assets/img/logo.svg" alt="" width="26" height="26">
+          <span>Октан</span>
+        </p>
+        <p class="footer__about" data-i18n="footer.about">Независимый автосервис в Кишинёве. Обслуживание и ремонт легковых автомобилей европейских, японских и корейских марок.</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Разделы сайта">
+        <h4 data-i18n="footer.navTitle">Разделы</h4>
+        <a href="#services" data-i18n="nav.services">Услуги</a>
+        <a href="#catalog" data-i18n="nav.catalog">Каталог работ</a>
+        <a href="#pricing" data-i18n="nav.pricing">Цены</a>
+        <a href="#team" data-i18n="nav.team">Мастера</a>
+        <a href="#faq" data-i18n="nav.faq">Вопросы</a>
+      </nav>
+
+      <div class="footer__col">
+        <h4 data-i18n="footer.contactsTitle">Контакты</h4>
+        <a href="tel:+37322000000">+373 22 000-000</a>
+        <a href="mailto:service@octan.example">service@octan.example</a>
+        <p data-i18n="contact.addrVal">str. Uzinelor 15, Кишинёв</p>
+      </div>
+
+      <div class="footer__col">
+        <h4 data-i18n="footer.hoursTitle">Часы работы</h4>
+        <p data-i18n="footer.hours1">Пн–Пт 8:00–19:00</p>
+        <p data-i18n="footer.hours2">Сб 9:00–15:00</p>
+        <p data-i18n="footer.hours3">Вс — выходной</p>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span data-i18n="footer.rights">© 2026 Автосервис «Октан». Все права защищены.</span>
+      <span data-i18n="footer.disclaimer">Цены на сайте носят справочный характер и не являются публичной офертой.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/content.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

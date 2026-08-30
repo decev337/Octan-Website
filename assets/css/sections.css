@@ -26,7 +26,24 @@
 .hero__tint-a { top: -160px; right: -120px; width: 520px; height: 520px; }
 .hero__tint-b { bottom: -200px; left: -140px; width: 480px; height: 480px; }
 
-.hero__content { display: grid; gap: clamp(24px, 3vw, 34px); max-width: 900px; }
+/* Текст и иллюстрация делят первый экран. Колонка с текстом чуть шире:
+   читают сначала её, картинка поддерживает, а не перетягивает. */
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+
+.hero__content { display: grid; gap: clamp(22px, 2.6vw, 30px); }
+
+/* В две колонки заголовок должен помещаться в свою половину.
+   Размер подобран по самой длинной строке («которому не страшно»),
+   чтобы вёрстка держала три строки, а не рассыпалась на четыре. */
+.hero .display { font-size: clamp(2.2rem, 3.7vw, 3.25rem); }
+
+.hero__art { margin: 0; }
+.hero__art img { width: 100%; height: auto; }
 
 .hero__badge {
   display: inline-flex;
@@ -107,6 +124,10 @@
   letter-spacing: -.03em;
   max-width: 20ch;
 }
+
+/* Иллюстрация закрывает пустоту под коротким тезисом в левой колонке */
+.about__art { margin: clamp(26px, 3vw, 40px) 0 0; }
+.about__art img { width: min(100%, 430px); height: auto; }
 
 .about__aside { display: grid; gap: 20px; }
 
@@ -240,6 +261,33 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+/* Глиф и название категории идут парой, время работы прижато вправо */
+.item__mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.item__glyph {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--steel);
+  transition: background-color .3s var(--ease), color .3s var(--ease);
+}
+.item__glyph svg { width: 17px; height: 17px; }
+
+/* Наведение подсвечивает именно то, к какой категории относится работа */
+.item:hover .item__glyph {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
 }
 
 .item__cat {
@@ -576,6 +624,13 @@
    Адаптив
    ========================================================================== */
 
+/* Между 1080 и 1200 телефон в шапке отбирает место у пунктов меню,
+   и «Каталог работ» ломается на две строки. Телефон уходит первым:
+   в мобильном меню он всё равно продублирован. */
+@media (max-width: 1200px) {
+  .nav__phone { display: none; }
+}
+
 @media (max-width: 1080px) {
   .nav__links { display: none; }
   .nav__burger { display: flex; }
@@ -589,15 +644,21 @@
   .pricing__grid { grid-template-columns: repeat(2, 1fr); }
   .step__grid,
   .team__grid { grid-template-columns: repeat(2, 1fr); }
+  .hero__grid,
   .about__grid,
   .faq__grid,
   .contact__grid { grid-template-columns: 1fr; }
   .about__statement { max-width: none; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
+
+  /* В одну колонку иллюстрация не должна занимать целый экран:
+     под ней сразу идут числа, и они должны попадать в поле зрения */
+  .hero__art { justify-self: center; }
+  .hero__art img { width: min(100%, 620px); }
+  .hero .display { font-size: clamp(2.3rem, 6.2vw, 4.4rem); }
 }
 
 @media (max-width: 860px) {
-  .nav__phone { display: none; }
   .pricing__grid { grid-template-columns: 1fr; }
   .catalog__controls { flex-direction: column; align-items: stretch; }
   .search { width: 100%; }

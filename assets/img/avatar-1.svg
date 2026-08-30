@@ -1,5 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="">
-  <circle cx="48" cy="48" r="48" fill="#fdf0e8"/>
-  <circle cx="48" cy="38" r="15" fill="#c44a12"/>
-  <path d="M14 96a34 34 0 0 1 68 0z" fill="#c44a12" opacity=".82"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-hidden="true">
+  <!-- Мастер-приёмщик: кепка. Портреты намеренно без лиц — набор читается
+       как иконки, а не как попытка изобразить конкретных людей. -->
+  <circle cx="48" cy="48" r="48" fill="#fbeee6"/>
+  <g clip-path="circle(48px at 48 48)">
+    <!-- Плечи и комбинезон -->
+    <path d="M11 96c0-17 12-27 26-31l11-3 11 3c14 4 26 14 26 31z" fill="#c44a12"/>
+    <!-- Ворот -->
+    <path d="M40 63l8 12 8-12-8-4z" fill="#fbeee6"/>
+    <!-- Шея -->
+    <path d="M41 52h14v12H41z" fill="#c98d63"/>
+    <!-- Голова -->
+    <circle cx="48" cy="41" r="16" fill="#dda87e"/>
+    <!-- Кепка -->
+    <path d="M32 36a16 16 0 0 1 32 0z" fill="#2f4a63"/>
+    <path d="M28 36h26v6H28a3 3 0 0 1 0-6z" fill="#22374b"/>
+  </g>
 </svg>

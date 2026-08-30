@@ -246,11 +246,43 @@
       }
     };
 
+    /* Глиф категории. SVG живёт в своём пространстве имён, обычный
+       createElement собрал бы тег, который браузер не отрисует. */
+    var NS = 'http://www.w3.org/2000/svg';
+
+    var buildGlyph = function (cat) {
+      var paths = (typeof CAT_ICONS !== 'undefined') && CAT_ICONS[cat];
+      var box = el('span', 'item__glyph');
+      if (!paths) return box;
+
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '1.7');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      /* Картинка декоративная: рядом лежит название категории словами */
+      svg.setAttribute('aria-hidden', 'true');
+
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', paths);
+      svg.appendChild(path);
+      box.appendChild(svg);
+
+      return box;
+    };
+
     var buildCard = function (item) {
       var card = el('article', 'card card--hover item');
 
       var top = el('div', 'item__top');
-      top.appendChild(el('span', 'item__cat', catName(item.cat)));
+
+      var mark = el('div', 'item__mark');
+      mark.appendChild(buildGlyph(item.cat));
+      mark.appendChild(el('span', 'item__cat', catName(item.cat)));
+
+      top.appendChild(mark);
       top.appendChild(el('span', 'item__time', item.time));
       card.appendChild(top);
 

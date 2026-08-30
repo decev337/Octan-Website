@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600"
+     role="img" aria-labelledby="heroLiftTitle">
+  <title id="heroLiftTitle">Автомобиль поднят на двухстоечном подъёмнике в цехе автосервиса</title>
+
+  <!-- Векторная иллюстрация цеха, нарисована вручную: масштабируется без
+       потерь и весит меньше любой фотографии. Палитра ровно та же, что
+       у сайта: бетон, сталь, сигнальный оранжевый.
+
+       Порядок отрисовки повторяет реальную глубину сцены:
+       стойки → лапы → кузов → пятки лап → колёса. Поэтому лапа уходит
+       за колесо и за порог, а из-под машины выглядывают только пятки,
+       ровно как на настоящем подъёмнике. -->
+
+  <defs>
+    <linearGradient id="hlFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe5eb"/>
+      <stop offset="1" stop-color="#ccd6df"/>
+    </linearGradient>
+    <linearGradient id="hlBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d5d7a"/>
+      <stop offset="1" stop-color="#2b445c"/>
+    </linearGradient>
+    <linearGradient id="hlBeam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9d5" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ffe9d5" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Колёсные арки вырезаются маской, чтобы кузов не наезжал на покрышки -->
+    <mask id="hlArches">
+      <rect width="960" height="600" fill="#fff"/>
+      <circle cx="352" cy="404" r="60" fill="#000"/>
+      <circle cx="654" cy="404" r="60" fill="#000"/>
+    </mask>
+  </defs>
+
+  <!-- ── Стена цеха: разметочная сетка ───────────────────────────────── -->
+  <g stroke="#2f4a63" stroke-opacity=".07" stroke-width="1.5">
+    <path d="M40 96h880M40 176h880M40 256h880M40 336h880M40 416h880"/>
+    <path d="M120 56v440M280 56v440M440 56v440M600 56v440M760 56v440M920 56v440"/>
+  </g>
+
+  <!-- ── Подвесная лампа ─────────────────────────────────────────────── -->
+  <path d="M480 0v40" stroke="#69737f" stroke-width="4"/>
+  <path d="M436 40h88l-13 28h-62z" fill="#10161c"/>
+  <path d="M449 70h62l54 218H395z" fill="url(#hlBeam)"/>
+  <ellipse cx="480" cy="70" rx="31" ry="5.5" fill="#ffd9bd"/>
+
+  <!-- ── Стойки подъёмника ───────────────────────────────────────────── -->
+  <rect x="120" y="104" width="720" height="16" rx="5" fill="#69737f"/>
+  <g fill="#69737f">
+    <rect x="126" y="112" width="32" height="393" rx="4"/>
+    <rect x="802" y="112" width="32" height="393" rx="4"/>
+  </g>
+  <g fill="#4e5866">
+    <rect x="126" y="112" width="11" height="393" rx="4"/>
+    <rect x="802" y="112" width="11" height="393" rx="4"/>
+  </g>
+  <!-- Опорные плиты на полу -->
+  <g fill="#5c6673">
+    <rect x="106" y="489" width="72" height="16" rx="4"/>
+    <rect x="782" y="489" width="72" height="16" rx="4"/>
+  </g>
+
+  <!-- ── Каретки и лапы ──────────────────────────────────────────────── -->
+  <!-- Единственный крупный оранжевый в кадре. На реальном подъёмнике
+       лапы тоже оранжевые, так что сигнальный цвет здесь не украшение. -->
+  <g fill="#c44a12">
+    <rect x="112" y="386" width="60" height="52" rx="7"/>
+    <rect x="788" y="386" width="60" height="52" rx="7"/>
+  </g>
+  <!-- Лапы короткие: от каретки внутрь ровно настолько, чтобы скрыться
+       за колесом. Длинная лапа через весь кадр читалась бы рельсом. -->
+  <g fill="#c44a12">
+    <rect x="158" y="402" width="177" height="15" rx="7.5"/>
+    <rect x="625" y="402" width="177" height="15" rx="7.5"/>
+  </g>
+
+  <!-- ── Автомобиль ──────────────────────────────────────────────────── -->
+  <g mask="url(#hlArches)">
+    <path d="M232 402c0-14 4-26 14-33l44-30c9-6 14-13 20-21l24-32c9-12 23-19 38-20l148-8c19-1 38 6 52 19l58 54 62 12c14 3 24 15 24 29v30z"
+          fill="url(#hlBody)"/>
+    <!-- Порог темнее, иначе кузов читается плоским пятном -->
+    <path d="M232 384h456v18H232z" fill="#22374b"/>
+    <!-- Остекление -->
+    <path d="M338 286l18-24c6-8 15-13 25-13l112-6c13-1 26 4 35 13l32 30z" fill="#cbd8e2"/>
+    <path d="M436 251l3 45h-8l-3-45z" fill="#2b445c"/>
+    <!-- Подрезка двери и ручки -->
+    <path d="M462 296v88" stroke="#22374b" stroke-width="3"/>
+    <rect x="404" y="324" width="34" height="7" rx="3.5" fill="#8fa6ba"/>
+    <rect x="524" y="324" width="34" height="7" rx="3.5" fill="#8fa6ba"/>
+    <!-- Фара и задний фонарь -->
+    <rect x="236" y="350" width="30" height="17" rx="6" fill="#ffe0c4"/>
+    <rect x="698" y="358" width="16" height="19" rx="4" fill="#c44a12"/>
+  </g>
+
+  <!-- Колёса поверх всего: они ближе к зрителю, чем лапы -->
+  <g>
+    <circle cx="352" cy="404" r="52" fill="#141b23"/>
+    <circle cx="352" cy="404" r="23" fill="#cbd8e2"/>
+    <circle cx="352" cy="404" r="8" fill="#8fa6ba"/>
+    <circle cx="654" cy="404" r="52" fill="#141b23"/>
+    <circle cx="654" cy="404" r="23" fill="#cbd8e2"/>
+    <circle cx="654" cy="404" r="8" fill="#8fa6ba"/>
+  </g>
+
+  <!-- ── Пол и тень ──────────────────────────────────────────────────── -->
+  <ellipse cx="490" cy="500" rx="235" ry="14" fill="#10161c" opacity=".09"/>
+  <rect x="0" y="505" width="960" height="95" fill="url(#hlFloor)"/>
+  <path d="M0 505h960" stroke="#b3bfca" stroke-width="2"/>
+
+  <!-- ── Инструментальная тумба ──────────────────────────────────────── -->
+  <g>
+    <rect x="856" y="404" width="98" height="101" rx="6" fill="#f4f7f9"/>
+    <rect x="856" y="404" width="98" height="101" rx="6" fill="none" stroke="#b3bfca" stroke-width="2"/>
+    <path d="M856 438h98M856 472h98" stroke="#b3bfca" stroke-width="2"/>
+    <g fill="#69737f">
+      <rect x="890" y="418" width="30" height="6" rx="3"/>
+      <rect x="890" y="452" width="30" height="6" rx="3"/>
+      <rect x="890" y="486" width="30" height="6" rx="3"/>
+    </g>
+    <rect x="856" y="396" width="98" height="11" rx="4" fill="#c44a12"/>
+  </g>
+
+  <!-- ── Стопка покрышек ─────────────────────────────────────────────── -->
+  <g>
+    <g fill="#1b232c">
+      <rect x="16" y="451" width="88" height="18" rx="9"/>
+      <rect x="16" y="469" width="88" height="18" rx="9"/>
+      <rect x="16" y="487" width="88" height="18" rx="9"/>
+    </g>
+    <g fill="#39434e">
+      <rect x="44" y="456" width="32" height="8" rx="4"/>
+      <rect x="44" y="474" width="32" height="8" rx="4"/>
+      <rect x="44" y="492" width="32" height="8" rx="4"/>
+    </g>
+  </g>
+</svg>

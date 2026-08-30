@@ -1,5 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="">
-  <circle cx="48" cy="48" r="48" fill="#e9eef3"/>
-  <circle cx="48" cy="38" r="15" fill="#2f4a63"/>
-  <path d="M14 96a34 34 0 0 1 68 0z" fill="#2f4a63" opacity=".82"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-hidden="true">
+  <!-- Диагност-электронщик: очки -->
+  <circle cx="48" cy="48" r="48" fill="#dde5ec"/>
+  <g clip-path="circle(48px at 48 48)">
+    <path d="M11 96c0-17 12-27 26-31l11-3 11 3c14 4 26 14 26 31z" fill="#2f4a63"/>
+    <path d="M40 63l8 12 8-12-8-4z" fill="#dde5ec"/>
+    <path d="M41 52h14v12H41z" fill="#b5825b"/>
+    <circle cx="48" cy="41" r="16" fill="#c9946b"/>
+    <!-- Короткая стрижка -->
+    <path d="M32 38a16 16 0 0 1 32 0c-4-6-9-9-16-9s-12 3-16 9z" fill="#39434e"/>
+    <!-- Очки -->
+    <g fill="none" stroke="#10161c" stroke-width="2">
+      <circle cx="41" cy="43" r="5.5"/>
+      <circle cx="55" cy="43" r="5.5"/>
+      <path d="M46.5 43h3M35.5 42l-3.5-1M60.5 42l3.5-1"/>
+    </g>
+  </g>
 </svg>

@@ -1,5 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="">
-  <circle cx="48" cy="48" r="48" fill="#e6f0ea"/>
-  <circle cx="48" cy="38" r="15" fill="#3d6b55"/>
-  <path d="M14 96a34 34 0 0 1 68 0z" fill="#3d6b55" opacity=".82"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-hidden="true">
+  <!-- Специалист по ходовой: защитные наушники -->
+  <circle cx="48" cy="48" r="48" fill="#dfe8e2"/>
+  <g clip-path="circle(48px at 48 48)">
+    <path d="M11 96c0-17 12-27 26-31l11-3 11 3c14 4 26 14 26 31z" fill="#3d6b55"/>
+    <path d="M40 63l8 12 8-12-8-4z" fill="#dfe8e2"/>
+    <path d="M41 52h14v12H41z" fill="#8f6444"/>
+    <circle cx="48" cy="41" r="16" fill="#a5764f"/>
+    <path d="M33 37a15 15 0 0 1 30 0c-3-6-8-9-15-9s-12 3-15 9z" fill="#2c231b"/>
+    <!-- Наушники -->
+    <path d="M31 42a17 17 0 0 1 34 0" fill="none" stroke="#c44a12" stroke-width="4" stroke-linecap="round"/>
+    <rect x="26" y="38" width="10" height="16" rx="4" fill="#c44a12"/>
+    <rect x="60" y="38" width="10" height="16" rx="4" fill="#c44a12"/>
+  </g>
 </svg>
